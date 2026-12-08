@@ -1,0 +1,27 @@
+Dec  8 09:00:00 kali systemd[1]: Started Daily apt download activities.
+Dec  8 09:02:11 kali sshd[1900]: Accepted password for zohaib from 192.168.56.1 port 51022 ssh2
+Dec  8 09:05:11 kali sshd[4001]: Failed password for admin from 203.0.113.77 port 41101 ssh2
+Dec  8 09:06:40 kali sshd[4001]: Failed password for admin from 203.0.113.77 port 41102 ssh2
+Dec  8 09:12:03 kali sshd[4002]: Failed password for admin from 198.51.100.50 port 41103 ssh2
+Dec  8 09:14:22 kali sshd[4002]: Failed password for admin from 198.51.100.50 port 41104 ssh2
+Dec  8 09:15:40 kali CRON[2200]: (root) CMD (command -v debian-sa1 > /dev/null && debian-sa1 1 1)
+Dec  8 09:21:47 kali sshd[4003]: Failed password for admin from 192.0.2.88 port 41105 ssh2
+Dec  8 09:23:15 kali sshd[4003]: Failed password for admin from 192.0.2.88 port 41106 ssh2
+Dec  8 09:33:02 kali sshd[4004]: Failed password for admin from 198.51.100.91 port 41107 ssh2
+Dec  8 09:35:44 kali sshd[4004]: Failed password for admin from 198.51.100.91 port 41108 ssh2
+Dec  8 09:50:12 kali sshd[4100]: pam_faillock(sshd:auth): Consecutive login failures for user admin account temporarily locked
+Dec  8 09:51:00 kali sshd[4101]: User admin from 203.0.113.77 not allowed because account is locked
+Dec  8 10:02:11 kali sshd[4102]: Failed password for root from 203.0.113.60 port 41201 ssh2
+Dec  8 10:10:24 kali sshd[4102]: Failed password for admin from 203.0.113.60 port 41202 ssh2
+Dec  8 10:15:40 kali sshd[2101]: Accepted password for alice from 192.168.56.20 port 40210 ssh2
+Dec  8 10:19:37 kali sshd[4102]: Failed password for user from 203.0.113.60 port 41203 ssh2
+Dec  8 10:27:51 kali sshd[4102]: Failed password for test from 203.0.113.60 port 41204 ssh2
+Dec  8 10:36:05 kali sshd[4102]: Failed password for guest from 203.0.113.60 port 41205 ssh2
+Dec  8 10:44:19 kali sshd[4102]: Failed password for oracle from 203.0.113.60 port 41206 ssh2
+Dec  8 10:53:33 kali sshd[4102]: Failed password for postgres from 203.0.113.60 port 41207 ssh2
+Dec  8 11:01:47 kali sshd[4102]: Failed password for backup from 203.0.113.60 port 41208 ssh2
+Dec  8 11:10:02 kali sshd[4102]: Failed password for deploy from 203.0.113.60 port 41209 ssh2
+Dec  8 11:30:05 kali sshd[4200]: Accepted password for deploy from 203.0.113.201 port 50001 ssh2
+Dec  8 11:41:33 kali sshd[4201]: Accepted password for deploy from 198.51.100.202 port 50002 ssh2
+Dec  8 11:52:48 kali sshd[4202]: Accepted password for deploy from 192.0.2.203 port 50003 ssh2
+Dec  8 12:00:00 kali sshd[4300]: Accepted password for zohaib from 192.168.56.1 port 52190 ssh2

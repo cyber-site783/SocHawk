@@ -1,0 +1,45 @@
+Dec  8 01:12:03 kali sshd[3100]: Invalid user admin from 198.51.100.23 port 41101
+Dec  8 01:12:03 kali sshd[3100]: Failed password for invalid user admin from 198.51.100.23 port 41101 ssh2
+Dec  8 01:13:44 kali sshd[3100]: Invalid user test from 198.51.100.23 port 41102
+Dec  8 01:13:44 kali sshd[3100]: Failed password for invalid user test from 198.51.100.23 port 41102 ssh2
+Dec  8 01:15:27 kali sshd[3100]: Invalid user oracle from 198.51.100.23 port 41103
+Dec  8 01:15:27 kali sshd[3100]: Failed password for invalid user oracle from 198.51.100.23 port 41103 ssh2
+Dec  8 01:16:58 kali sshd[3100]: Invalid user postgres from 198.51.100.23 port 41104
+Dec  8 01:16:58 kali sshd[3100]: Failed password for invalid user postgres from 198.51.100.23 port 41104 ssh2
+Dec  8 01:18:31 kali sshd[3100]: Invalid user guest from 198.51.100.23 port 41105
+Dec  8 01:18:31 kali sshd[3100]: Failed password for invalid user guest from 198.51.100.23 port 41105 ssh2
+Dec  8 01:20:12 kali sshd[3100]: Invalid user ubuntu from 198.51.100.23 port 41106
+Dec  8 01:20:12 kali sshd[3100]: Failed password for invalid user ubuntu from 198.51.100.23 port 41106 ssh2
+Dec  8 02:47:19 kali sshd[1900]: Accepted password for zohaib from 192.168.56.1 port 51022 ssh2
+Dec  8 03:00:00 kali systemd[1]: Started Daily apt download activities.
+Dec  8 03:02:11 kali sshd[3001]: Failed password for root from 203.0.113.45 port 52341 ssh2
+Dec  8 03:03:05 kali sshd[3001]: Failed password for root from 203.0.113.45 port 52342 ssh2
+Dec  8 03:03:58 kali sshd[3001]: Failed password for admin from 203.0.113.45 port 52343 ssh2
+Dec  8 03:04:47 kali sshd[3001]: Failed password for root from 203.0.113.45 port 52344 ssh2
+Dec  8 03:05:36 kali sshd[3001]: Failed password for test from 203.0.113.45 port 52345 ssh2
+Dec  8 03:06:22 kali sshd[3001]: Failed password for root from 203.0.113.45 port 52346 ssh2
+Dec  8 03:07:19 kali sshd[3001]: Failed password for admin from 203.0.113.45 port 52347 ssh2
+Dec  8 03:08:44 kali sshd[3001]: Failed password for root from 203.0.113.45 port 52348 ssh2
+Dec  8 03:09:31 kali sshd[3001]: Accepted password for root from 203.0.113.45 port 52349 ssh2
+Dec  8 03:09:32 kali sshd[3001]: pam_unix(sshd:session): session opened for user root by (uid=0)
+Dec  8 09:00:01 kali systemd[1]: Started Session 12 of user zohaib.
+Dec  8 09:02:11 kali sshd[2101]: Accepted password for zohaib from 192.168.56.1 port 52144 ssh2
+Dec  8 09:02:12 kali sshd[2101]: pam_unix(sshd:session): session opened for user zohaib by (uid=0)
+Dec  8 09:15:40 kali CRON[2200]: (root) CMD (command -v debian-sa1 > /dev/null && debian-sa1 1 1)
+Dec  8 10:31:05 kali sshd[2450]: Accepted password for alice from 192.168.56.20 port 40210 ssh2
+Dec  8 10:31:06 kali sshd[2450]: pam_unix(sshd:session): session opened for user alice by (uid=0)
+Dec  8 11:20:02 kali sshd[2501]: Failed password for alice from 192.168.56.20 port 40211 ssh2
+Dec  8 11:20:19 kali sshd[2501]: Failed password for alice from 192.168.56.20 port 40211 ssh2
+Dec  8 11:20:41 kali sshd[2501]: Failed password for alice from 192.168.56.20 port 40211 ssh2
+Dec  8 11:21:05 kali sshd[2501]: Accepted password for alice from 192.168.56.20 port 40211 ssh2
+Dec  8 12:05:33 kali sshd[2600]: Failed password for zohaib from 192.168.56.1 port 52190 ssh2
+Dec  8 12:31:10 kali sudo: zohaib : user NOT in sudoers ; TTY=pts/0 ; PWD=/home/zohaib ; USER=root ; COMMAND=/bin/cat /etc/shadow
+Dec  8 12:32:47 kali sudo: zohaib : 3 incorrect password attempts ; TTY=pts/0 ; PWD=/home/zohaib ; USER=root ; COMMAND=/bin/bash
+Dec  8 12:40:00 kali useradd[3100]: new user: name=eviluser, UID=1001, GID=1001, home=/home/eviluser, shell=/bin/bash
+Dec  8 12:45:11 kali passwd[3200]: password for 'root' changed by 'root'
+Dec  8 12:50:22 kali sshd[3300]: Accepted publickey for root from 203.0.113.45 port 52350 ssh2
+Dec  8 12:55:00 kali crontab[3400]: (root) REPLACE (root)
+Dec  8 13:00:00 kali systemd[1]: Stopped OpenBSD Secure Shell server.
+Dec  8 13:00:05 kali systemd[1]: Stopped Fail2Ban Service.
+Dec  8 13:05:00 kali systemd[1]: Started OpenBSD Secure Shell server.
+Dec  8 13:10:00 kali sshd[3500]: Accepted password for zohaib from 203.0.113.99 port 60001 ssh2

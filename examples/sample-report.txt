@@ -1,0 +1,159 @@
+SocHawk -- SOC Log Analyzer: Incident Report
+==============================================
+Generated at: 2026-12-08T10:46:27+00:00
+Source: examples/sample-auth.log
+Mode: file
+Tool: SocHawk 2.0.0 (https://github.com/cyber-site783/sochawk)
+
+Executive summary
+-----------------
+This log covers 45 lines from 01:12:03 to 13:10:00, with 18 failed logins and 7 successful logins from 5 source IPs. The most serious finding is: Brute-force login attempts from 198.51.100.23. The highest-risk IP is 203.0.113.45 (risk score 100/100): brute-force pattern (8 failed logins in 10 minutes); new SSH key used for the first time. Accounts that may be compromised: 'alice', 'root'. Also seen: a new user account ('eviluser'), a password change for 'root', a new SSH key login for 'root', a cron job change for 'root', 2 security service(s) stopped (fail2ban, sshd), a login from a new IP for 'zohaib', failed sudo attempts by 'zohaib'.
+
+Summary
+-------
+Total lines read:        45
+Failed logins:           18
+Successful logins:       7
+Invalid-user notices:    6
+Other timestamped lines: 6
+Unparsed lines:          0
+Failed sudo attempts:    4
+New user accounts:       1
+Password changes:        1
+Cron job changes:        1
+Security services stopped: 2
+Account lockouts:          0
+Unique source IPs:       5
+Unique users:            9
+Time range: 2026-12-08T01:12:03 to 2026-12-08T13:10:00
+Findings: 8 High, 8 Medium, 0 Low
+
+Top attacking IPs (by failed logins)
+------------------------------------
+IP                  Failed  Accepted  Bad user
+203.0.113.45             8         2         0
+198.51.100.23            6         0         6
+192.168.56.20            3         2         0
+192.168.56.1             1         2         0
+
+Most targeted users (by failed logins)
+--------------------------------------
+root               5 failed login(s)
+admin              3 failed login(s)
+alice              3 failed login(s)
+test               2 failed login(s)
+oracle             1 failed login(s)
+
+Risk scores (0-100, from the evidence in this log)
+---------------------------------------------------
+IPs:
+203.0.113.45       100/100  brute-force pattern (8 failed logins in 10 minutes); new SSH key used for the first time; account logged in after 8 failures; odd-hour login; 8 failed login(s) from this IP
+198.51.100.23       56/100  brute-force pattern (6 failed logins in 10 minutes); probing usernames that do not exist (6 attempts); 6 failed login(s) from this IP
+192.168.56.20       18/100  account logged in after 3 failures; 3 failed login(s) from this IP
+203.0.113.99        15/100  first login from this IP for this user
+192.168.56.1        11/100  odd-hour login; 1 failed login(s) from this IP
+Users:
+root               100/100  first SSH-key login (new key may have been added); password changed in this log; logged in after 8 failures; cron job changed (persistence); odd-hour login; 5 failed login(s) for this user
+zohaib              46/100  4 failed sudo attempts; first login from a new IP (203.0.113.99); odd-hour login; 1 failed login(s) for this user
+eviluser            30/100  account created during this log period
+alice               23/100  logged in after 3 failures; 3 failed login(s) for this user
+admin                3/100  3 failed login(s) for this user
+test                 2/100  2 failed login(s) for this user
+guest                1/100  1 failed login(s) for this user
+oracle               1/100  1 failed login(s) for this user
+postgres             1/100  1 failed login(s) for this user
+ubuntu               1/100  1 failed login(s) for this user
+
+Findings
+--------
+[High] [T1110.001] Brute-force login attempts from 198.51.100.23
+  6 failed logins from 198.51.100.23 within 10 minutes (01:12:03 to 01:20:12). Total failed logins from this IP: 6.
+
+[High] [T1110.001] Brute-force login attempts from 203.0.113.45
+  8 failed logins from 203.0.113.45 within 10 minutes (03:02:11 to 03:08:44). Total failed logins from this IP: 8.
+
+[High] [T1098.004] First SSH-key login for 'root' from 203.0.113.45
+  User 'root' logged in with an SSH key for the first time in this log at 12:50:22 from 203.0.113.45 (earlier logins used a password). A new key may have been added to ~/.ssh/authorized_keys -- a classic persistence trick. Check the file and remove any key nobody recognises. The source IP already has High findings in this log.
+
+[High] [T1098] Password changed for 'root'
+  The password for 'root' was changed by 'root' at 12:45:11. This account logged in after many failures earlier in this log, so treat the change as suspicious: confirm it was authorised and check what the account did afterwards.
+
+[High] [T1562.001] Security service stopped: fail2ban
+  The fail2ban service (Fail2Ban Service) was stopped at 13:00:05. Stopping a security service is a classic defence-evasion move: find out who stopped it and why, and restart it.
+
+[High] [T1562.001] Security service stopped: sshd
+  The sshd service (OpenBSD Secure Shell server) was stopped at 13:00:00. Stopping a security service is a classic defence-evasion move: find out who stopped it and why, and restart it.
+
+[High] [T1078] Successful login for 'root' after 8 failed attempts from 203.0.113.45
+  User 'root' logged in successfully from 203.0.113.45 at 03:09:31 after 8 failed login attempts from the same IP in the previous 60 minutes. Treat the account as possibly compromised: change the password and check what the account did after login.
+
+[High] [T1548.003] Failed sudo attempts by 'zohaib'
+  4 failed sudo attempt(s) by 'zohaib' (commands tried: /bin/bash, /bin/cat /etc/shadow). sudo grants root privileges, so repeated failures can be a privilege-escalation attempt. Ask the user whether the attempts were theirs.
+
+[Medium] [T1053.003] Cron job replaced for 'root'
+  The crontab for 'root' was replaced at 12:55:00. Cron jobs are a classic persistence trick: inspect the cron entries for this user and remove anything unrecognised.
+
+[Medium] [T1078] First login for 'zohaib' from a new IP 203.0.113.99
+  User 'zohaib' had only logged in from 192.168.56.1 before, and now logged in from 203.0.113.99 at 13:10:00. Confirm with the user whether this login was really theirs.
+
+[Medium] [T1136] New user account 'eviluser' created
+  A new user account 'eviluser' (UID 1001) was created at 12:40:00. New accounts are a classic persistence trick: verify an authorised admin created it, and check what the account did after creation. If nobody recognises it, disable it.
+
+[Medium] [T1078] Odd-hour login for 'root' from 203.0.113.45
+  1 successful login(s) for 'root' from 203.0.113.45 between 00:00 and 05:00 (at 03:09:31). Confirm with the user whether they really logged in at that hour.
+
+[Medium] [T1078] Odd-hour login for 'zohaib' from 192.168.56.1
+  1 successful login(s) for 'zohaib' from 192.168.56.1 between 00:00 and 05:00 (at 02:47:19). Confirm with the user whether they really logged in at that hour.
+
+[Medium] [T1562.001] Security service restarted: sshd
+  The sshd service was stopped at 13:00:00 and started again at 13:05:00. A restart after a stop can be an attacker covering their tracks -- check who stopped it and what ran while it was down.
+
+[Medium] [T1078] Successful login for 'alice' after 3 failed attempts from 192.168.56.20
+  User 'alice' logged in successfully from 192.168.56.20 at 11:21:05 after 3 failed login attempts from the same IP in the previous 60 minutes. Treat the account as possibly compromised: change the password and check what the account did after login.
+
+[Medium] [T1110.001] Login attempts for 6 unknown user(s)
+  6 failed login attempt(s) targeted usernames that do not exist on this system, from 1 IP(s): 198.51.100.23. Most tried: admin (1), test (1), oracle (1), postgres (1), guest (1).
+
+Timeline (key events behind the findings)
+-----------------------------------------
+01:12:03  INVALID USER ATTEMPT Login attempt for unknown user 'admin' from 198.51.100.23
+01:12:03  FAILED LOGIN        Failed login for 'admin' from 198.51.100.23
+01:13:44  FAILED LOGIN        Failed login for 'test' from 198.51.100.23
+01:15:27  FAILED LOGIN        Failed login for 'oracle' from 198.51.100.23
+01:16:58  FAILED LOGIN        Failed login for 'postgres' from 198.51.100.23
+01:18:31  FAILED LOGIN        Failed login for 'guest' from 198.51.100.23
+01:20:12  FAILED LOGIN        Failed login for 'ubuntu' from 198.51.100.23
+02:47:19  ODD-HOUR LOGIN      Odd-hour login for 'zohaib' from 192.168.56.1
+03:02:11  FAILED LOGIN        Failed login for 'root' from 203.0.113.45
+03:03:05  FAILED LOGIN        Failed login for 'root' from 203.0.113.45
+03:03:58  FAILED LOGIN        Failed login for 'admin' from 203.0.113.45
+03:04:47  FAILED LOGIN        Failed login for 'root' from 203.0.113.45
+03:05:36  FAILED LOGIN        Failed login for 'test' from 203.0.113.45
+03:06:22  FAILED LOGIN        Failed login for 'root' from 203.0.113.45
+03:07:19  FAILED LOGIN        Failed login for 'admin' from 203.0.113.45
+03:08:44  FAILED LOGIN        Failed login for 'root' from 203.0.113.45
+03:09:31  LOGIN AFTER FAILURES Login for 'root' from 203.0.113.45 after several failures
+11:21:05  LOGIN AFTER FAILURES Login for 'alice' from 192.168.56.20 after several failures
+12:31:10  SUDO FAILURE        Failed sudo attempt by 'zohaib' (command: /bin/cat /etc/shadow)
+12:32:47  SUDO FAILURE        Failed sudo attempt by 'zohaib' (command: /bin/bash)
+12:40:00  NEW USER ACCOUNT    New user account 'eviluser' created (UID 1001)
+12:45:11  PASSWORD CHANGED    Password for 'root' changed by 'root'
+12:50:22  NEW SSH KEY LOGIN   First SSH-key login for 'root' from 203.0.113.45
+12:55:00  CRON JOB CHANGED    Crontab replaced for 'root'
+13:00:00  SERVICE STOPPED     Service stopped: sshd (OpenBSD Secure Shell server)
+13:00:05  SERVICE STOPPED     Service stopped: fail2ban (Fail2Ban Service)
+13:05:00  SERVICE STARTED     Service started: sshd (OpenBSD Secure Shell server)
+13:10:00  NEW IP LOGIN        First login for 'zohaib' from 203.0.113.99
+
+Recommended next steps
+----------------------
+1. Block 198.51.100.23, 203.0.113.45 at the firewall and check fail2ban or an equivalent is running.
+2. Reset the passwords for 'alice', 'root', end their sessions, and review what they did after login.
+3. Check ~/.ssh/authorized_keys for 'root' and remove any key nobody recognises.
+4. Verify the new account 'eviluser' was created by an authorised admin; disable it if not.
+5. Inspect the cron jobs for 'root' and remove anything unrecognised.
+6. Restart fail2ban, sshd and find out who stopped them.
+7. Ask 'zohaib' whether the sudo attempts and the logins from new IPs were really theirs.
+8. Keep this report with the incident ticket and hand the attacking IPs to your senior analyst or, if a crime is suspected, to the cybercrime authorities with the log file.
+
+Note: SocHawk reads login and security lines only. It does not prove an attacker succeeded beyond the accepted logins shown above, and it cannot see attacks that left no lines in this log file. Risk scores are computed from this log only -- a low score means little evidence in this log, not that the IP or user is safe. A 'first SSH-key login' means a key was used for the first time in this log; it does not monitor the authorized_keys file itself.

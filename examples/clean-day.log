@@ -1,0 +1,10 @@
+Dec  8 08:30:11 kali sshd[1900]: Accepted password for zohaib from 192.168.56.1 port 51022 ssh2
+Dec  8 08:30:12 kali sshd[1900]: pam_unix(sshd:session): session opened for user zohaib by (uid=0)
+Dec  8 09:00:00 kali systemd[1]: Started Daily apt download activities.
+Dec  8 09:15:40 kali CRON[2200]: (root) CMD (command -v debian-sa1 > /dev/null && debian-sa1 1 1)
+Dec  8 09:20:00 kali sudo: zohaib : TTY=pts/0 ; PWD=/home/zohaib ; USER=root ; COMMAND=/bin/systemctl status sshd
+Dec  8 10:15:22 kali sshd[2101]: Accepted password for alice from 192.168.56.20 port 40210 ssh2
+Dec  8 10:15:23 kali sshd[2101]: pam_unix(sshd:session): session opened for user alice by (uid=0)
+Dec  8 12:05:33 kali sshd[2450]: Accepted password for zohaib from 192.168.56.1 port 52190 ssh2
+Dec  8 17:45:10 kali sshd[2600]: Accepted password for alice from 192.168.56.20 port 40300 ssh2
+Dec  8 18:02:00 kali sshd[2700]: Accepted password for zohaib from 192.168.56.1 port 52200 ssh2
